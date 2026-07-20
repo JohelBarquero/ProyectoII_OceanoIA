@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProyectoII_OceanoIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ocean-deep:#0A2A34;
+    --ocean-mid:#0F4C5C;
+    --foam:#F3F6F3;
+    --paper:#FBFAF6;
+    --ink:#102421;
+    --ink-soft:#3E5C56;
+    --coral:#D9502C;
+    --amber:#C08A2E;
+    --seagrass:#2E7D53;
+    --slate:#4C6B78;
+    --maroon:#7A2E2A;
+    --line: rgba(16,36,33,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--foam);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+
+  /* ---------- HEADER ---------- */
+  header.site{
+    padding:22px 6vw 18px;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+  }
+  .wordmark{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:26px;
+    letter-spacing:-0.02em;
+    color:var(--ocean-deep);
+  }
+  .wordmark span{color:var(--coral);}
+  .site-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:
+      repeating-linear-gradient(
+        180deg,
+        rgba(255,255,255,0.035) 0px,
+        rgba(255,255,255,0.035) 1px,
+        transparent 1px,
+        transparent 34px
+      ),
+      linear-gradient(160deg, var(--ocean-deep) 0%, var(--ocean-mid) 100%);
+    color:var(--foam);
+    padding:64px 6vw 56px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-8%;
+    top:-20%;
+    width:520px;
+    height:520px;
+    background:radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#9FD3C7;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:clamp(30px,4.4vw,54px);
+    line-height:1.05;
+    margin:0 0 16px;
+    max-width:15ch;
+    color:#fff;
+  }
+  .hero p.lede{
+    font-size:16px;
+    line-height:1.55;
+    color:#CFE3DD;
+    max-width:52ch;
+    margin:0 0 34px;
+  }
+
+  .search-panel{
+    background:var(--paper);
+    border-radius:4px;
+    padding:22px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,0.45);
+    max-width:640px;
+  }
+  .search-row{
+    display:flex;
+    gap:10px;
+  }
+  #search{
+    flex:1;
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    padding:14px 16px;
+    border:1.5px solid var(--line);
+    border-radius:3px;
+    color:var(--ink);
+    background:#fff;
+  }
+  #search:focus{outline:2px solid var(--ocean-mid);outline-offset:1px;}
+  #search::placeholder{color:#9AA9A4;}
+
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:16px;
+  }
+  .chip-group-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    width:100%;
+    margin:10px 0 2px;
+  }
+  .chip-group-label:first-child{margin-top:0;}
+  .chip{
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    font-weight:500;
+    padding:7px 13px;
+    border-radius:20px;
+    border:1.3px solid var(--line);
+    background:#fff;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .chip:hover{border-color:var(--ocean-mid);}
+  .chip.active{
+    background:var(--ocean-deep);
+    border-color:var(--ocean-deep);
+    color:#fff;
+  }
+  .chip.active[data-status="prohibido"]{background:var(--coral);border-color:var(--coral);}
+  .chip.active[data-status="protegido"]{background:var(--maroon);border-color:var(--maroon);}
+  .chip.active[data-status="veda_temporal"]{background:var(--amber);border-color:var(--amber);}
+  .chip.active[data-status="permitido"]{background:var(--seagrass);border-color:var(--seagrass);}
+  .chip.active[data-status="regulado"]{background:var(--slate);border-color:var(--slate);}
+  .chip.active[data-status="no_aplica"]{background:#8A9A96;border-color:#8A9A96;}
+
+  /* ---------- RESULTS ---------- */
+  main{
+    padding:44px 6vw 20px;
+    max-width:1280px;
+    margin:0 auto;
+  }
+  .results-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:20px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:0.03em;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:22px;
+  }
+
+  .card{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:22px 20px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .card h3{
+    font-size:19px;
+    margin:0;
+    line-height:1.2;
+    color:var(--ocean-deep);
+  }
+  .sci{
+    font-family:'IBM Plex Mono',monospace;
+    font-style:italic;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:2px 0 0;
+  }
+  .zone-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    white-space:nowrap;
+    padding-top:3px;
+  }
+
+  /* stamp */
+  .stamp{
+    align-self:flex-start;
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:700;
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:5px 12px;
+    border:2px solid currentColor;
+    border-radius:3px;
+    transform:rotate(-3deg);
+    margin:6px 0 4px;
+  }
+  .stamp.permitido{color:var(--seagrass);}
+  .stamp.veda_temporal{color:var(--amber);}
+  .stamp.regulado{color:var(--slate);}
+  .stamp.prohibido{color:var(--coral);}
+  .stamp.protegido{color:var(--maroon);}
+  .stamp.no_aplica{color:#8A9A96;border-style:dashed;}
+
+  .note{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--ink);
+    background:rgba(16,36,33,0.05);
+    padding:4px 9px;
+    border-radius:3px;
+    display:inline-block;
+    width:fit-content;
+  }
+
+  .desc{
+    font-size:13.5px;
+    line-height:1.5;
+    color:var(--ink-soft);
+    margin:4px 0 0;
+  }
+
+  details{margin-top:6px;}
+  summary{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--ocean-mid);
+    cursor:pointer;
+    list-style:none;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary:before{content:"+ ";}
+  details[open] summary:before{content:"– ";}
+  .legal{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.5;
+    margin:8px 0 0;
+    padding-left:2px;
+    border-left:2px solid var(--line);
+    padding-left:10px;
+  }
+
+  .empty{
+    grid-column:1/-1;
+    text-align:center;
+    padding:60px 20px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    margin-top:50px;
+    padding:30px 6vw 40px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.6;
+    max-width:1280px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  footer strong{color:var(--ink);}
+
+  @media (max-width:560px){
+    header.site{flex-direction:column;gap:4px;align-items:flex-start;}
+    .hero{padding:44px 6vw 40px;}
+    .search-panel{padding:16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wordmark">ProyectoII_Ocean<span>o</span>IA</div>
+  <div class="site-tag">Cardumen · Consulta de especies marinas · Costa Rica</div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Bitácora pesquera — no oficial</div>
+  <h1>¿Se puede pescar esto en Costa Rica?</h1>
+  <p class="lede">Buscá una especie por su nombre común o científico y consultá si está permitida, en veda temporal, regulada o prohibida, con el fundamento legal detrás de cada estado.</p>
+
+  <div class="search-panel">
+    <div class="search-row">
+      <input type="text" id="search" placeholder="ej. corvina reina, tiburón martillo, dorado…" autocomplete="off">
+    </div>
+
+    <div class="chip-row" id="zoneChips">
+      <div class="chip-group-label">Zona</div>
+      <button class="chip active" data-zone="todas">Todas</button>
+      <button class="chip" data-zone="Pacífico">Pacífico</button>
+      <button class="chip" data-zone="Caribe">Caribe</button>
+      <button class="chip" data-zone="Ambas">Ambas costas</button>
+    </div>
+
+    <div class="chip-row" id="statusChips">
+      <div class="chip-group-label">Estado legal</div>
+      <button class="chip active" data-status="todos">Todos</button>
+      <button class="chip" data-status="permitido">Permitido</button>
+      <button class="chip" data-status="veda_temporal">Veda temporal</button>
+      <button class="chip" data-status="regulado">Regulado</button>
+      <button class="chip" data-status="prohibido">Prohibido</button>
+      <button class="chip" data-status="protegido">Protegido</button>
+      <button class="chip" data-status="no_aplica">No aplica en CR</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="results-meta">
+    <span id="resultCount">— especies</span>
+    <span>Fuentes: Ley N.° 8436, decretos INCOPESCA, listado SINAC 2021, CITES</span>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <strong>Aviso:</strong> Este sitio es una herramienta de consulta informativa construida con datos públicos y no sustituye la verificación oficial ante INCOPESCA, SINAC o un profesional en derecho ambiental. Las vedas estacionales tienen fechas específicas por año y zona (por ejemplo, la veda del Golfo de Nicoya 2026 rige del 1° de mayo al 31 de julio); confirmá siempre la vigencia actual antes de pescar, transportar o comercializar cualquier especie. Última actualización de contenidos: julio 2026.
+</footer>
+
+<script>
+const SPECIES = [
+  {names:["atun_aleta_amarilla"], sci:"Thunnus albacares", zone:"Pacífico", status:"regulado",
+    note:"Cuotas internacionales (CIAT)",
+    desc:"Sujeto a cuotas y medidas regionales de ordenamiento pesquero, sin veda nacional específica.",
+    legal:"Convención CIAT; Ley N.° 8436."},
+
+  {names:["Black Sea Sprat"], sci:"Clupeonella cultriventris", zone:"No aplica", status:"no_aplica",
+    note:"Especie no presente en CR",
+    desc:"Es un pez propio del mar Negro y el mar Caspio; no forma parte de la pesquería costarricense y no tiene regulación nacional.",
+    legal:"No aplica — fuera del ámbito de la Ley N.° 8436."},
+
+  {names:["corvina_reina"], sci:"Cynoscion albus", zone:"Pacífico", status:"veda_temporal",
+    note:"Veda 1 may–31 jul (Golfo de Nicoya)",
+    desc:"Especie de altísimo valor comercial en fase crítica de reproducción durante estos meses en el Golfo de Nicoya.",
+    legal:"Decreto ejecutivo INCOPESCA/MAG 2026, en aplicación del Art. 141 de la Ley N.° 8436 (pesca en épocas y zonas de veda)."},
+
+  {names:["dorado"], sci:"Coryphaena hippurus", zone:"Ambas", status:"permitido",
+    note:"Sin veda vigente",
+    desc:"Especie pelágica de crecimiento rápido y alta disponibilidad; ampliamente pescada tanto comercial como deportivamente.",
+    legal:"Regulada por talla mínima recomendada, sin veda nacional vigente."},
+
+  {names:["Gilt Head Bream"], sci:"Sparus aurata", zone:"No aplica", status:"no_aplica",
+    note:"Especie no presente en CR",
+    desc:"Nativa del Mediterráneo y el Atlántico oriental; no habita en aguas costarricenses ni tiene regulación pesquera nacional.",
+    legal:"No aplica — fuera del ámbito de la Ley N.° 8436."},
+
+  {names:["Horse Mackerel"], sci:"Trachurus spp.", zone:"No aplica", status:"no_aplica",
+    note:"No es especie objetivo en CR",
+    desc:"Género de peces pelágicos de amplia distribución mundial; no es una especie objetivo de la pesca costarricense y no cuenta con regulación nacional específica.",
+    legal:"No aplica — fuera del ámbito de la Ley N.° 8436."},
+
+  {names:["marlin_pez_vela"], sci:"Istiophorus platypterus / Makaira spp.", zone:"Pacífico", status:"regulado",
+    note:"Solo captura y liberación",
+    desc:"En pesca deportiva es obligatoria la captura y liberación de marlín y pez vela; está prohibida su venta comercial en el país.",
+    legal:"Reforma a la Ley N.° 8436 sobre pesca deportiva de pico."},
+
+  {names:["pargo_mancha"], sci:"Lutjanus spp.", zone:"Ambas", status:"permitido",
+    note:"Talla mínima aplica",
+    desc:"Especie de arrecife de alto consumo local; sujeta a talla mínima de captura.",
+    legal:"Reglamento técnico de tallas mínimas, INCOPESCA."},
+
+  {names:["Red Mullet"], sci:"Mullus barbatus", zone:"No aplica", status:"no_aplica",
+    note:"Especie no presente en CR",
+    desc:"Especie de fondo propia del Mediterráneo y el Atlántico este; no forma parte de la pesquería costarricense.",
+    legal:"No aplica — fuera del ámbito de la Ley N.° 8436."},
+
+  {names:["Red Sea Bream"], sci:"Pagrus major", zone:"No aplica", status:"no_aplica",
+    note:"Especie no presente en CR",
+    desc:"Nativa del Pacífico asiático (Japón, Corea, China); no habita en aguas costarricenses ni tiene regulación pesquera nacional.",
+    legal:"No aplica — fuera del ámbito de la Ley N.° 8436."},
+
+  {names:["Sea Bass"], sci:"Dicentrarchus labrax", zone:"No aplica", status:"no_aplica",
+    note:"Especie no presente en CR",
+    desc:"Propia del Atlántico norte y el Mediterráneo; no forma parte de la pesquería costarricense.",
+    legal:"No aplica — fuera del ámbito de la Ley N.° 8436."},
+
+  {names:["shark hammerhead"], sci:"Sphyrna lewini / S. zygaena / S. mokarran", zone:"Pacífico", status:"prohibido",
+    note:"Captura y comercio prohibidos",
+    desc:"Las tres especies de tiburón martillo presentes en Costa Rica (Golfo Dulce, Isla del Coco) tienen prohibida su captura, retención, desembarco y comercialización desde decreto ejecutivo de 2023. Declaradas en peligro de extinción.",
+    legal:"Decreto ejecutivo (2023); listado SINAC 2021; Art. 140, Ley N.° 8436."},
+
+  {names:["Shrimp"], sci:"Litopenaeus spp.", zone:"Pacífico", status:"veda_temporal",
+    note:"Veda anual + prohibido en esteros",
+    desc:"La pesca de camarón en esteros está prohibida en cualquier estado biológico durante todo el año; en mar abierto aplica veda estacional y licencias por categoría.",
+    legal:"Art. 46 y 47, Ley N.° 8436 (Ley de Pesca y Acuicultura)."},
+
+  {names:["Striped Red Mullet"], sci:"Mullus surmuletus", zone:"No aplica", status:"no_aplica",
+    note:"Especie no presente en CR",
+    desc:"Especie de fondo del Mediterráneo y el Atlántico este; no forma parte de la pesquería costarricense.",
+    legal:"No aplica — fuera del ámbito de la Ley N.° 8436."},
+
+  {names:["Trout"], sci:"Oncorhynchus mykiss", zone:"Ambas", status:"permitido",
+    note:"Acuicultura de altura (ej. Cartago)",
+    desc:"Se cultiva en criaderos de zonas altas y frías del país, como la provincia de Cartago; no es una especie marina silvestre y no está sujeta a las vedas costeras.",
+    legal:"Regulada por normativa de acuicultura continental, no por la Ley de Pesca marina."},
+
+  {names:["turtle"], sci:"Dermochelys / Chelonia / Eretmochelys / Lepidochelys spp.", zone:"Ambas", status:"protegido",
+    note:"Totalmente protegidas",
+    desc:"Captura, muerte, comercio y destrucción de nidos están completamente prohibidos para todas las especies de tortuga marina.",
+    legal:"Art. 140 y 149, Ley N.° 8436; Ley de Conservación de Vida Silvestre."},
+];
+
+const STATUS_LABEL = {
+  permitido:"Permitido",
+  veda_temporal:"Veda temporal",
+  regulado:"Regulado",
+  prohibido:"Prohibido",
+  protegido:"Protegido",
+  no_aplica:"No aplica en CR"
+};
+
+let activeZone = "todas";
+let activeStatus = "todos";
+let query = "";
+
+function norm(s){
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+
+function matches(sp){
+  const zoneOk = activeZone === "todas" || sp.zone === activeZone || sp.zone === "Ambas";
+  const statusOk = activeStatus === "todos" || sp.status === activeStatus;
+  const q = norm(query.trim());
+  const textOk = q === "" ||
+    sp.names.some(n => norm(n).includes(q)) ||
+    norm(sp.sci).includes(q);
+  return zoneOk && statusOk && textOk;
+}
+
+function render(){
+  const grid = document.getElementById("grid");
+  const list = SPECIES.filter(matches);
+  document.getElementById("resultCount").textContent =
+    list.length + (list.length === 1 ? " especie" : " especies");
+
+  if(list.length === 0){
+    grid.innerHTML = '<div class="empty">Ninguna especie coincide con esta búsqueda. Probá con otro nombre o quitá filtros.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(sp => `
+    <div class="card">
+      <div class="card-top">
+        <div>
+          <h3>${sp.names[0]}</h3>
+          <p class="sci">${sp.sci}</p>
+        </div>
+        <div class="zone-tag">${sp.zone}</div>
+      </div>
+      <div class="stamp ${sp.status}">${STATUS_LABEL[sp.status]}</div>
+      <div class="note">${sp.note}</div>
+      <p class="desc">${sp.desc}</p>
+      <details>
+        <summary>Fundamento legal</summary>
+        <p class="legal">${sp.legal}</p>
+      </details>
+    </div>
+  `).join("");
+}
+
+document.getElementById("search").addEventListener("input", e => {
+  query = e.target.value;
+  render();
+});
+
+document.getElementById("zoneChips").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if(!btn) return;
+  document.querySelectorAll("#zoneChips .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  activeZone = btn.dataset.zone;
+  render();
+});
+
+document.getElementById("statusChips").addEventListener("click", e => {
+  const btn = e.target.closest(".chip");
+  if(!btn) return;
+  document.querySelectorAll("#statusChips .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  activeStatus = btn.dataset.status;
+  render();
+});
+
+render();
+</script>
+
+</body>
+</html>
